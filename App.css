@@ -1,0 +1,82 @@
+/* App-specific styles */
+
+/* Ensure smooth scrolling behavior */
+html {
+  scroll-behavior: auto;
+}
+
+/* Remove default margins and padding */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Ensure full viewport coverage */
+html, body, #root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Hide scrollbar for cleaner look while maintaining functionality */
+body::-webkit-scrollbar {
+  width: 6px;
+}
+
+body::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+body::-webkit-scrollbar-thumb {
+  background: rgba(184, 92, 56, 0.25);
+  border-radius: 3px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 92, 56, 0.4);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(184, 92, 56, 0.25);
+  color: var(--text-primary);
+}
+
+/* Image rendering */
+img {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Ensure sections stack properly */
+main {
+  position: relative;
+}
+
+/* Prevent text selection during scroll animations */
+.section-pinned {
+  user-select: none;
+}
+
+/* Re-enable text selection for content */
+.section-pinned p,
+.section-pinned h1,
+.section-pinned h2,
+.section-pinned h3,
+.section-pinned a,
+.section-pinned button {
+  user-select: text;
+}
+
+/* Earthy ambient animations */
+@keyframes slowPulse {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.organic-blob {
+  animation: slowPulse 8s ease-in-out infinite;
+}
